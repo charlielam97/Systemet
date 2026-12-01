@@ -24,6 +24,11 @@ header{background:var(--green);color:white;padding:42px 0 58px}header p{margin:0
   .options{justify-content:flex-start}
   .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 }
+
+.card{position:relative}
+.image-button{align-self:flex-start;font-size:.875rem}
+.image-preview{pointer-events:none;position:absolute;z-index:2;inset:2.6rem .65rem auto auto;width:min(9rem,48%);min-height:5rem;display:grid;place-items:center;padding:8px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #172b2530;font-size:.875rem;text-align:center}
+.image-preview img{display:block;width:100%;height:8rem;object-fit:contain}
 </style>
 </head>
 <body>
@@ -76,6 +81,59 @@ function element(tag, value, className) {
   if (className) node.className = className;
   return node;
 }
+
+const previewImages = {
+  "2009221": "https://product-cdn.systembolaget.se/productimages/44123244/44123244_400.webp",
+  "3702115": "https://product-cdn.systembolaget.se/productimages/24655188/24655188_400.webp",
+  "5438301": "https://product-cdn.systembolaget.se/productimages/35554461/35554461_400.webp",
+  "5578201": "https://product-cdn.systembolaget.se/productimages/24692973/24692973_400.webp"
+};
+function addImagePreview(article, name, url) {
+  const button = element('button', 'Visa bild', 'image-button');
+  button.type = 'button';
+  button.setAttribute('aria-expanded', 'false');
+  const panel = element('div', '', 'image-preview');
+  panel.hidden = true;
+  panel.append(element('span', 'Laddar bild…'));
+  let hovered = false;
+  let pinned = false;
+  let requested = false;
+  function show() {
+    panel.hidden = !(hovered || pinned);
+    button.textContent = pinned ? 'Dölj bild' : 'Visa bild';
+    button.setAttribute('aria-expanded', String(!panel.hidden));
+    if (panel.hidden || requested) return;
+    requested = true;
+    const image = element('img');
+    image.alt = name;
+    image.addEventListener('load', () => panel.replaceChildren(image), {once:true});
+    image.addEventListener('error', () => {
+      panel.textContent = 'Bilden kunde inte laddas.';
+    }, {once:true});
+    image.src = url;
+  }
+  article.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovered = true;
+    show();
+  });
+  article.addEventListener('pointerleave', () => {
+    hovered = false;
+    show();
+  });
+  button.addEventListener('click', () => {
+    pinned = !pinned;
+    if (!pinned) hovered = false;
+    show();
+  });
+  article.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || panel.hidden) return;
+    hovered = false;
+    pinned = false;
+    show();
+  });
+  article.append(button, panel);
+}
 function card(item) {
   const article = element('article', '', 'card');
   const top = element('div', '', 'top');
@@ -106,6 +164,7 @@ function card(item) {
   article.append(top, name, meta, prices, track, foot);
   if (item.stock !== 'Nej') article.append(element('small', 'Slut enligt filen · ' + item.stock, 'status'));
   if (item.pack > 1) article.append(element('small', 'Kollikrav · ' + item.pack + ' st'));
+  if (previewImages[item.id]) addImagePreview(article, name.textContent, previewImages[item.id]);
   return article;
 }
 function render() {
