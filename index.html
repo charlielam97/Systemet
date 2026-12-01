@@ -27,8 +27,16 @@ header{background:var(--green);color:white;padding:42px 0 58px}header p{margin:0
 
 .card{position:relative}
 .image-button{align-self:flex-start;font-size:.875rem}
-.image-preview{pointer-events:none;position:absolute;z-index:2;inset:2.6rem .65rem auto auto;width:min(9rem,48%);min-height:5rem;display:grid;place-items:center;padding:8px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 20px #172b2530;font-size:.875rem;text-align:center}
-.image-preview img{display:block;width:100%;height:8rem;object-fit:contain}
+.image-preview{display:grid;place-items:center;min-height:5rem;padding:10px;background:white;border:1px solid var(--line);border-radius:12px;font-size:.875rem;text-align:center}
+.image-preview img{display:block;width:100%;height:9rem;object-fit:contain}
+@media(min-width:851px){
+  .wrap{width:min(1340px,calc(100% - 32px))}
+  .cards{padding-inline-end:calc(clamp(10rem,16vw,14rem) + 10px)}
+  .card:has(.image-preview:not([hidden])){z-index:2}
+  .image-preview{position:absolute;inset:0 auto auto calc(100% + 10px);width:clamp(10rem,16vw,14rem);box-shadow:0 6px 20px #172b2530}
+  .image-preview::before{content:"";position:absolute;inset:0 100% 0 auto;width:11px}
+  .image-preview img{height:clamp(10rem,16vw,14rem)}
+}
 </style>
 </head>
 <body>
@@ -83,10 +91,248 @@ function element(tag, value, className) {
 }
 
 const previewImages = {
-  "2009221": "https://product-cdn.systembolaget.se/productimages/44123244/44123244_400.webp",
-  "3702115": "https://product-cdn.systembolaget.se/productimages/24655188/24655188_400.webp",
-  "5438301": "https://product-cdn.systembolaget.se/productimages/35554461/35554461_400.webp",
-  "5578201": "https://product-cdn.systembolaget.se/productimages/24692973/24692973_400.webp"
+  "50801": "https://product-cdn.systembolaget.se/productimages/24680799/24680799_400.png",
+  "103542": "https://product-cdn.systembolaget.se/productimages/53655703/53655703_400.png",
+  "113801": "https://product-cdn.systembolaget.se/productimages/31353282/31353282_400.png",
+  "204101": "https://product-cdn.systembolaget.se/productimages/53213443/53213443_400.png",
+  "219101": "https://product-cdn.systembolaget.se/productimages/49230560/49230560_400.png",
+  "233101": "https://product-cdn.systembolaget.se/productimages/24417597/24417597_400.png",
+  "235607": "https://product-cdn.systembolaget.se/productimages/54663064/54663064_400.png",
+  "263501": "https://product-cdn.systembolaget.se/productimages/29985938/29985938_400.png",
+  "274501": "https://product-cdn.systembolaget.se/productimages/43872700/43872700_400.png",
+  "620001": "https://product-cdn.systembolaget.se/productimages/551318/551318_400.png",
+  "736901": "https://product-cdn.systembolaget.se/productimages/3927/3927_400.png",
+  "1250701": "https://product-cdn.systembolaget.se/productimages/11560/11560_400.png",
+  "1265501": "https://product-cdn.systembolaget.se/productimages/24410962/24410962_400.png",
+  "1302607": "https://product-cdn.systembolaget.se/productimages/29644538/29644538_400.png",
+  "1307315": "https://product-cdn.systembolaget.se/productimages/34850603/34850603_400.png",
+  "2009221": "https://product-cdn.systembolaget.se/productimages/44123244/44123244_400.png",
+  "2014401": "https://product-cdn.systembolaget.se/productimages/52473017/52473017_400.png",
+  "2015601": "https://product-cdn.systembolaget.se/productimages/53281305/53281305_400.png",
+  "3002602": "https://product-cdn.systembolaget.se/productimages/44484053/44484053_400.png",
+  "3006135": "https://product-cdn.systembolaget.se/productimages/63045122/63045122_400.png",
+  "3011534": "https://product-cdn.systembolaget.se/productimages/68315930/68315930_400.png",
+  "3011835": "https://product-cdn.systembolaget.se/productimages/65772732/65772732_400.png",
+  "3022315": "https://product-cdn.systembolaget.se/productimages/52482323/52482323_400.png",
+  "3034535": "https://product-cdn.systembolaget.se/productimages/64230444/64230444_400.png",
+  "3035435": "https://product-cdn.systembolaget.se/productimages/58719896/58719896_400.png",
+  "3036815": "https://product-cdn.systembolaget.se/productimages/24455504/24455504_400.png",
+  "3036835": "https://product-cdn.systembolaget.se/productimages/66494506/66494506_400.png",
+  "3038534": "https://product-cdn.systembolaget.se/productimages/66630895/66630895_400.png",
+  "3038835": "https://product-cdn.systembolaget.se/productimages/62239865/62239865_400.png",
+  "3039335": "https://product-cdn.systembolaget.se/productimages/56417371/56417371_400.png",
+  "3039434": "https://product-cdn.systembolaget.se/productimages/64599292/64599292_400.png",
+  "3048835": "https://product-cdn.systembolaget.se/productimages/68441476/68441476_400.png",
+  "3050734": "https://product-cdn.systembolaget.se/productimages/64230403/64230403_400.png",
+  "3058735": "https://product-cdn.systembolaget.se/productimages/63278289/63278289_400.png",
+  "3071135": "https://product-cdn.systembolaget.se/productimages/61070460/61070460_400.png",
+  "3079134": "https://product-cdn.systembolaget.se/productimages/65773343/65773343_400.png",
+  "3084035": "https://product-cdn.systembolaget.se/productimages/60625590/60625590_400.png",
+  "3097335": "https://product-cdn.systembolaget.se/productimages/67246032/67246032_400.png",
+  "3102935": "https://product-cdn.systembolaget.se/productimages/67246353/67246353_400.png",
+  "3104235": "https://product-cdn.systembolaget.se/productimages/60794353/60794353_400.png",
+  "3108515": "https://product-cdn.systembolaget.se/productimages/54963866/54963866_400.png",
+  "3120835": "https://product-cdn.systembolaget.se/productimages/65767807/65767807_400.png",
+  "3124135": "https://product-cdn.systembolaget.se/productimages/60794356/60794356_400.png",
+  "3140335": "https://product-cdn.systembolaget.se/productimages/63196330/63196330_400.png",
+  "3146214": "https://product-cdn.systembolaget.se/productimages/58720475/58720475_400.png",
+  "3153715": "https://product-cdn.systembolaget.se/productimages/46556560/46556560_400.png",
+  "3155915": "https://product-cdn.systembolaget.se/productimages/63864792/63864792_400.png",
+  "3162915": "https://product-cdn.systembolaget.se/productimages/54963882/54963882_400.png",
+  "3175235": "https://product-cdn.systembolaget.se/productimages/65346439/65346439_400.png",
+  "3177735": "https://product-cdn.systembolaget.se/productimages/63544626/63544626_400.png",
+  "3187235": "https://product-cdn.systembolaget.se/productimages/63533940/63533940_400.png",
+  "3192335": "https://product-cdn.systembolaget.se/productimages/59497939/59497939_400.png",
+  "3193502": "https://product-cdn.systembolaget.se/productimages/52823194/52823194_400.png",
+  "3205702": "https://product-cdn.systembolaget.se/productimages/40585149/40585149_400.png",
+  "3218302": "https://product-cdn.systembolaget.se/productimages/66648865/66648865_400.png",
+  "3220935": "https://product-cdn.systembolaget.se/productimages/59430287/59430287_400.png",
+  "3227035": "https://product-cdn.systembolaget.se/productimages/58715357/58715357_400.png",
+  "3230115": "https://product-cdn.systembolaget.se/productimages/52482300/52482300_400.png",
+  "3234435": "https://product-cdn.systembolaget.se/productimages/64267309/64267309_400.png",
+  "3243434": "https://product-cdn.systembolaget.se/productimages/66496286/66496286_400.png",
+  "3244035": "https://product-cdn.systembolaget.se/productimages/67662570/67662570_400.png",
+  "3256503": "https://product-cdn.systembolaget.se/productimages/65772838/65772838_400.png",
+  "3263434": "https://product-cdn.systembolaget.se/productimages/65772818/65772818_400.png",
+  "3270735": "https://product-cdn.systembolaget.se/productimages/65828309/65828309_400.png",
+  "3285803": "https://product-cdn.systembolaget.se/productimages/47765133/47765133_400.png",
+  "3303735": "https://product-cdn.systembolaget.se/productimages/62241497/62241497_400.png",
+  "3307335": "https://product-cdn.systembolaget.se/productimages/64267730/64267730_400.png",
+  "3333115": "https://product-cdn.systembolaget.se/productimages/51880793/51880793_400.png",
+  "3335535": "https://product-cdn.systembolaget.se/productimages/57944979/57944979_400.png",
+  "3339735": "https://product-cdn.systembolaget.se/productimages/62241446/62241446_400.png",
+  "3341035": "https://product-cdn.systembolaget.se/productimages/67152339/67152339_400.png",
+  "3345715": "https://product-cdn.systembolaget.se/productimages/19344686/19344686_400.png",
+  "3346034": "https://product-cdn.systembolaget.se/productimages/61189199/61189199_400.png",
+  "3347335": "https://product-cdn.systembolaget.se/productimages/59501536/59501536_400.png",
+  "3362602": "https://product-cdn.systembolaget.se/productimages/21805092/21805092_400.png",
+  "3384302": "https://product-cdn.systembolaget.se/productimages/63279465/63279465_400.png",
+  "3386635": "https://product-cdn.systembolaget.se/productimages/67246033/67246033_400.png",
+  "3392234": "https://product-cdn.systembolaget.se/productimages/63278356/63278356_400.png",
+  "3401635": "https://product-cdn.systembolaget.se/productimages/60794359/60794359_400.png",
+  "3425134": "https://product-cdn.systembolaget.se/productimages/61259792/61259792_400.png",
+  "3428403": "https://product-cdn.systembolaget.se/productimages/24429766/24429766_400.png",
+  "3429302": "https://product-cdn.systembolaget.se/productimages/24437202/24437202_400.png",
+  "3442534": "https://product-cdn.systembolaget.se/productimages/61259798/61259798_400.png",
+  "3446201": "https://product-cdn.systembolaget.se/productimages/56583018/56583018_400.png",
+  "3463535": "https://product-cdn.systembolaget.se/productimages/63545525/63545525_400.png",
+  "3464501": "https://product-cdn.systembolaget.se/productimages/58045400/58045400_400.png",
+  "3464934": "https://product-cdn.systembolaget.se/productimages/63545617/63545617_400.png",
+  "3498803": "https://product-cdn.systembolaget.se/productimages/24498081/24498081_400.png",
+  "3506735": "https://product-cdn.systembolaget.se/productimages/63864913/63864913_400.png",
+  "3521903": "https://product-cdn.systembolaget.se/productimages/24517035/24517035_400.png",
+  "3538502": "https://product-cdn.systembolaget.se/productimages/24527112/24527112_400.png",
+  "3592435": "https://product-cdn.systembolaget.se/productimages/66757497/66757497_400.png",
+  "3702115": "https://product-cdn.systembolaget.se/productimages/24655188/24655188_400.png",
+  "3907102": "https://product-cdn.systembolaget.se/productimages/33024802/33024802_400.png",
+  "5001901": "https://product-cdn.systembolaget.se/productimages/24553209/24553209_400.png",
+  "5006301": "https://product-cdn.systembolaget.se/productimages/24555666/24555666_400.png",
+  "5007401": "https://product-cdn.systembolaget.se/productimages/24555668/24555668_400.png",
+  "5012501": "https://product-cdn.systembolaget.se/productimages/38632322/38632322_400.png",
+  "5012701": "https://product-cdn.systembolaget.se/productimages/24557023/24557023_400.png",
+  "5032701": "https://product-cdn.systembolaget.se/productimages/33024761/33024761_400.png",
+  "5036001": "https://product-cdn.systembolaget.se/productimages/34496676/34496676_400.png",
+  "5067101": "https://product-cdn.systembolaget.se/productimages/38632323/38632323_400.png",
+  "5068301": "https://product-cdn.systembolaget.se/productimages/34413112/34413112_400.png",
+  "5081101": "https://product-cdn.systembolaget.se/productimages/34413130/34413130_400.png",
+  "5089301": "https://product-cdn.systembolaget.se/productimages/38632324/38632324_400.png",
+  "5111201": "https://product-cdn.systembolaget.se/productimages/34102604/34102604_400.png",
+  "5120101": "https://product-cdn.systembolaget.se/productimages/24581597/24581597_400.png",
+  "5178501": "https://product-cdn.systembolaget.se/productimages/24595178/24595178_400.png",
+  "5185301": "https://product-cdn.systembolaget.se/productimages/24596120/24596120_400.png",
+  "5209701": "https://product-cdn.systembolaget.se/productimages/24601545/24601545_400.png",
+  "5324201": "https://product-cdn.systembolaget.se/productimages/29945363/29945363_400.png",
+  "5345001": "https://product-cdn.systembolaget.se/productimages/34496679/34496679_400.png",
+  "5395101": "https://product-cdn.systembolaget.se/productimages/24653611/24653611_400.png",
+  "5403801": "https://product-cdn.systembolaget.se/productimages/35654082/35654082_400.png",
+  "5438301": "https://product-cdn.systembolaget.se/productimages/35554461/35554461_400.png",
+  "5500801": "https://product-cdn.systembolaget.se/productimages/24673728/24673728_400.png",
+  "5509201": "https://product-cdn.systembolaget.se/productimages/36799023/36799023_400.png",
+  "5539201": "https://product-cdn.systembolaget.se/productimages/38776893/38776893_400.png",
+  "5578201": "https://product-cdn.systembolaget.se/productimages/24692973/24692973_400.png",
+  "5598301": "https://product-cdn.systembolaget.se/productimages/24696158/24696158_400.png",
+  "5611701": "https://product-cdn.systembolaget.se/productimages/24699398/24699398_400.png",
+  "5650901": "https://product-cdn.systembolaget.se/productimages/36690425/36690425_400.png",
+  "5662501": "https://product-cdn.systembolaget.se/productimages/25244555/25244555_400.png",
+  "5695501": "https://product-cdn.systembolaget.se/productimages/25904311/25904311_400.png",
+  "5695601": "https://product-cdn.systembolaget.se/productimages/25904569/25904569_400.png",
+  "5714201": "https://product-cdn.systembolaget.se/productimages/38632321/38632321_400.png",
+  "5722601": "https://product-cdn.systembolaget.se/productimages/27042725/27042725_400.png",
+  "5733906": "https://product-cdn.systembolaget.se/productimages/37516202/37516202_400.png",
+  "5748108": "https://product-cdn.systembolaget.se/productimages/27387176/27387176_400.png",
+  "5751201": "https://product-cdn.systembolaget.se/productimages/37882038/37882038_400.png",
+  "5751906": "https://product-cdn.systembolaget.se/productimages/27390689/27390689_400.png",
+  "5783301": "https://product-cdn.systembolaget.se/productimages/27913505/27913505_400.png",
+  "5813701": "https://product-cdn.systembolaget.se/productimages/28492451/28492451_400.png",
+  "5826701": "https://product-cdn.systembolaget.se/productimages/28647321/28647321_400.png",
+  "5829001": "https://product-cdn.systembolaget.se/productimages/28896988/28896988_400.png",
+  "5835401": "https://product-cdn.systembolaget.se/productimages/29041622/29041622_400.png",
+  "5843001": "https://product-cdn.systembolaget.se/productimages/29185210/29185210_400.png",
+  "5844035": "https://product-cdn.systembolaget.se/productimages/67152348/67152348_400.png",
+  "5855901": "https://product-cdn.systembolaget.se/productimages/37881989/37881989_400.png",
+  "5871601": "https://product-cdn.systembolaget.se/productimages/30183929/30183929_400.png",
+  "5879101": "https://product-cdn.systembolaget.se/productimages/30485836/30485836_400.png",
+  "5907801": "https://product-cdn.systembolaget.se/productimages/30920031/30920031_400.png",
+  "5950001": "https://product-cdn.systembolaget.se/productimages/39237121/39237121_400.png",
+  "7009001": "https://product-cdn.systembolaget.se/productimages/55582981/55582981_400.png",
+  "7012401": "https://product-cdn.systembolaget.se/productimages/578252/578252_400.png",
+  "7024601": "https://product-cdn.systembolaget.se/productimages/44672279/44672279_400.png",
+  "7027901": "https://product-cdn.systembolaget.se/productimages/61259126/61259126_400.png",
+  "7037526": "https://product-cdn.systembolaget.se/productimages/42970097/42970097_400.png",
+  "7046801": "https://product-cdn.systembolaget.se/productimages/44672285/44672285_400.png",
+  "7052501": "https://product-cdn.systembolaget.se/productimages/1182144/1182144_400.png",
+  "7053301": "https://product-cdn.systembolaget.se/productimages/58360954/58360954_400.png",
+  "7057201": "https://product-cdn.systembolaget.se/productimages/42833704/42833704_400.png",
+  "7068901": "https://product-cdn.systembolaget.se/productimages/52005260/52005260_400.png",
+  "7069601": "https://product-cdn.systembolaget.se/productimages/45332462/45332462_400.png",
+  "7087701": "https://product-cdn.systembolaget.se/productimages/45679395/45679395_400.png",
+  "7088301": "https://product-cdn.systembolaget.se/productimages/65330335/65330335_400.png",
+  "7096501": "https://product-cdn.systembolaget.se/productimages/45679384/45679384_400.png",
+  "7097801": "https://product-cdn.systembolaget.se/productimages/45679373/45679373_400.png",
+  "7103601": "https://product-cdn.systembolaget.se/productimages/53865379/53865379_400.png",
+  "7119001": "https://product-cdn.systembolaget.se/productimages/54644118/54644118_400.png",
+  "7120001": "https://product-cdn.systembolaget.se/productimages/45332928/45332928_400.png",
+  "7123401": "https://product-cdn.systembolaget.se/productimages/61070405/61070405_400.png",
+  "7123501": "https://product-cdn.systembolaget.se/productimages/739573/739573_400.png",
+  "7133001": "https://product-cdn.systembolaget.se/productimages/42123928/42123928_400.png",
+  "7147301": "https://product-cdn.systembolaget.se/productimages/24530405/24530405_400.png",
+  "7150101": "https://product-cdn.systembolaget.se/productimages/44124203/44124203_400.png",
+  "7153401": "https://product-cdn.systembolaget.se/productimages/45679453/45679453_400.png",
+  "7174801": "https://product-cdn.systembolaget.se/productimages/45335262/45335262_400.png",
+  "7189601": "https://product-cdn.systembolaget.se/productimages/58360957/58360957_400.png",
+  "7192501": "https://product-cdn.systembolaget.se/productimages/52115806/52115806_400.png",
+  "7205001": "https://product-cdn.systembolaget.se/productimages/45679383/45679383_400.png",
+  "7214101": "https://product-cdn.systembolaget.se/productimages/16278772/16278772_400.png",
+  "7221801": "https://product-cdn.systembolaget.se/productimages/45332451/45332451_400.png",
+  "7273201": "https://product-cdn.systembolaget.se/productimages/45332463/45332463_400.png",
+  "7279001": "https://product-cdn.systembolaget.se/productimages/45332900/45332900_400.png",
+  "7293801": "https://product-cdn.systembolaget.se/productimages/45332922/45332922_400.png",
+  "7307401": "https://product-cdn.systembolaget.se/productimages/44026644/44026644_400.png",
+  "7318201": "https://product-cdn.systembolaget.se/productimages/64825565/64825565_400.png",
+  "7331701": "https://product-cdn.systembolaget.se/productimages/51880886/51880886_400.png",
+  "7334501": "https://product-cdn.systembolaget.se/productimages/40948992/40948992_400.png",
+  "7346501": "https://product-cdn.systembolaget.se/productimages/51838303/51838303_400.png",
+  "7348301": "https://product-cdn.systembolaget.se/productimages/40948999/40948999_400.png",
+  "7351201": "https://product-cdn.systembolaget.se/productimages/54946169/54946169_400.png",
+  "7390001": "https://product-cdn.systembolaget.se/productimages/61070414/61070414_400.png",
+  "7392101": "https://product-cdn.systembolaget.se/productimages/58511825/58511825_400.png",
+  "7401101": "https://product-cdn.systembolaget.se/productimages/20898439/20898439_400.png",
+  "7415701": "https://product-cdn.systembolaget.se/productimages/57723772/57723772_400.png",
+  "7419501": "https://product-cdn.systembolaget.se/productimages/45679458/45679458_400.png",
+  "7423801": "https://product-cdn.systembolaget.se/productimages/45679406/45679406_400.png",
+  "7424201": "https://product-cdn.systembolaget.se/productimages/45679419/45679419_400.png",
+  "7425901": "https://product-cdn.systembolaget.se/productimages/45674910/45674910_400.png",
+  "7434401": "https://product-cdn.systembolaget.se/productimages/45679475/45679475_400.png",
+  "7436301": "https://product-cdn.systembolaget.se/productimages/45679372/45679372_400.png",
+  "7452001": "https://product-cdn.systembolaget.se/productimages/53655722/53655722_400.png",
+  "7462501": "https://product-cdn.systembolaget.se/productimages/62201271/62201271_400.png",
+  "7463401": "https://product-cdn.systembolaget.se/productimages/52493160/52493160_400.png",
+  "7476101": "https://product-cdn.systembolaget.se/productimages/340664/340664_400.png",
+  "7520601": "https://product-cdn.systembolaget.se/productimages/64230307/64230307_400.png",
+  "7587501": "https://product-cdn.systembolaget.se/productimages/1036474/1036474_400.png",
+  "7597401": "https://product-cdn.systembolaget.se/productimages/56417326/56417326_400.png",
+  "7638001": "https://product-cdn.systembolaget.se/productimages/65870412/65870412_400.png",
+  "7655001": "https://product-cdn.systembolaget.se/productimages/15122424/15122424_400.png",
+  "7655108": "https://product-cdn.systembolaget.se/productimages/60624105/60624105_400.png",
+  "7682201": "https://product-cdn.systembolaget.se/productimages/24411836/24411836_400.png",
+  "7687401": "https://product-cdn.systembolaget.se/productimages/62030699/62030699_400.png",
+  "7694401": "https://product-cdn.systembolaget.se/productimages/57596023/57596023_400.png",
+  "7704401": "https://product-cdn.systembolaget.se/productimages/46555088/46555088_400.webp",
+  "7719301": "https://product-cdn.systembolaget.se/productimages/52711757/52711757_400.png",
+  "7749401": "https://product-cdn.systembolaget.se/productimages/57723766/57723766_400.png",
+  "7763801": "https://product-cdn.systembolaget.se/productimages/24530416/24530416_400.png",
+  "7779001": "https://product-cdn.systembolaget.se/productimages/54453767/54453767_400.png",
+  "7783201": "https://product-cdn.systembolaget.se/productimages/56088090/56088090_400.png",
+  "7788801": "https://product-cdn.systembolaget.se/productimages/59430267/59430267_400.png",
+  "7842501": "https://product-cdn.systembolaget.se/productimages/60209061/60209061_400.png",
+  "7865201": "https://product-cdn.systembolaget.se/productimages/56088095/56088095_400.png",
+  "7865701": "https://product-cdn.systembolaget.se/productimages/57596052/57596052_400.png",
+  "7905201": "https://product-cdn.systembolaget.se/productimages/45679377/45679377_400.png",
+  "7910001": "https://product-cdn.systembolaget.se/productimages/65726794/65726794_400.png",
+  "7914101": "https://product-cdn.systembolaget.se/productimages/59966491/59966491_400.png",
+  "7938101": "https://product-cdn.systembolaget.se/productimages/64605497/64605497_400.png",
+  "7970001": "https://product-cdn.systembolaget.se/productimages/57723789/57723789_400.png",
+  "7981001": "https://product-cdn.systembolaget.se/productimages/24411837/24411837_400.png",
+  "7982701": "https://product-cdn.systembolaget.se/productimages/57723774/57723774_400.png",
+  "7985001": "https://product-cdn.systembolaget.se/productimages/7442871/7442871_400.png",
+  "8041901": "https://product-cdn.systembolaget.se/productimages/852818/852818_400.png",
+  "8297301": "https://product-cdn.systembolaget.se/productimages/14847205/14847205_400.png",
+  "8341902": "https://product-cdn.systembolaget.se/productimages/60614405/60614405_400.png",
+  "8434801": "https://product-cdn.systembolaget.se/productimages/853292/853292_400.png",
+  "8441301": "https://product-cdn.systembolaget.se/productimages/48825064/48825064_400.png",
+  "8486401": "https://product-cdn.systembolaget.se/productimages/853330/853330_400.png",
+  "8515701": "https://product-cdn.systembolaget.se/productimages/598846/598846_400.png",
+  "8535201": "https://product-cdn.systembolaget.se/productimages/40996360/40996360_400.png",
+  "8603102": "https://product-cdn.systembolaget.se/productimages/670053/670053_400.png",
+  "8688402": "https://product-cdn.systembolaget.se/productimages/848773/848773_400.png",
+  "8700701": "https://product-cdn.systembolaget.se/productimages/24540429/24540429_400.png",
+  "8744801": "https://product-cdn.systembolaget.se/productimages/24402086/24402086_400.png",
+  "8751001": "https://product-cdn.systembolaget.se/productimages/408202/408202_400.png",
+  "9029201": "https://product-cdn.systembolaget.se/productimages/49587267/49587267_400.png",
+  "9434701": "https://product-cdn.systembolaget.se/productimages/46427070/46427070_400.png",
+  "9446201": "https://product-cdn.systembolaget.se/productimages/47213112/47213112_400.png",
+  "9495201": "https://product-cdn.systembolaget.se/productimages/40760213/40760213_400.png",
+  "9495301": "https://product-cdn.systembolaget.se/productimages/40760218/40760218_400.png"
 };
 function addImagePreview(article, name, url) {
   const button = element('button', 'Visa bild', 'image-button');
@@ -94,7 +340,7 @@ function addImagePreview(article, name, url) {
   button.setAttribute('aria-expanded', 'false');
   const panel = element('div', '', 'image-preview');
   panel.hidden = true;
-  panel.append(element('span', 'Laddar bild…'));
+  panel.append(element('span', url ? 'Laddar bild…' : 'Ingen produktbild tillgänglig.'));
   let hovered = false;
   let pinned = false;
   let requested = false;
@@ -102,7 +348,7 @@ function addImagePreview(article, name, url) {
     panel.hidden = !(hovered || pinned);
     button.textContent = pinned ? 'Dölj bild' : 'Visa bild';
     button.setAttribute('aria-expanded', String(!panel.hidden));
-    if (panel.hidden || requested) return;
+    if (panel.hidden || requested || !url) return;
     requested = true;
     const image = element('img');
     image.alt = name;
@@ -113,7 +359,7 @@ function addImagePreview(article, name, url) {
     image.src = url;
   }
   article.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || !matchMedia('(min-width:851px)').matches) return;
     hovered = true;
     show();
   });
@@ -164,7 +410,7 @@ function card(item) {
   article.append(top, name, meta, prices, track, foot);
   if (item.stock !== 'Nej') article.append(element('small', 'Slut enligt filen · ' + item.stock, 'status'));
   if (item.pack > 1) article.append(element('small', 'Kollikrav · ' + item.pack + ' st'));
-  if (previewImages[item.id]) addImagePreview(article, name.textContent, previewImages[item.id]);
+  addImagePreview(article, name.textContent, previewImages[item.id]);
   return article;
 }
 function render() {
